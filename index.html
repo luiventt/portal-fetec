@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FETEC 2025 - ETEC Darcy Pereira de Moraes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron para visual tecnológico futurista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#030712',
+                            card: '#0b1329',
+                            cyan: '#06b6d4',
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            darkBlue: '#0f172a',
+                            border: '#1e293b'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(6, 182, 212, 0.4)',
+                        'neon-purple': '0 0 15px rgba(168, 85, 247, 0.4)',
+                        'neon-pink': '0 0 15px rgba(236, 72, 153, 0.4)',
+                        'light-cyan': '0 4px 20px rgba(6, 182, 212, 0.15)',
+                        'light-purple': '0 4px 20px rgba(168, 85, 247, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Transições suaves para mudança de temas (Claro/Escuro) */
+        body, header, footer, section, div, p, span, a, button, input, select, textarea {
+            transition: background-color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Customização de barra de rolagem estética */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Efeito clássico de Scanlines para terminais digitais */
+        .scanlines {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanlines::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+            z-index: 2;
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Brilhos de texto customizados no modo escuro */
+        .dark .glow-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+        }
+        .dark .glow-purple {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Animação suave flutuante de fundo */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float-slow 8s ease-in-out infinite;
+        }
+
+        /* Transição de entrada suave para as abas virtuais (SPA) */
+        .page-view {
+            animation: viewFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-cyber-bg dark:text-slate-100 font-sans overflow-x-hidden antialiased min-h-screen flex flex-col justify-between">
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- Alternador de Tema -->
+        <button id="themeToggle" onclick="toggleThemeSystem()" class="bg-white hover:bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue/80 dark:border-cyber-cyan/50 dark:hover:border-cyber-cyan p-4 rounded-full shadow-lg dark:shadow-neon-cyan transition-all duration-300 flex items-center justify-center text-cyber-cyan backdrop-blur-md" title="Alternar Modo Claro / Escuro">
+            <i id="themeIcon" class="fas fa-sun text-lg"></i>
+        </button>
+        <!-- Alternador de Efeitos de Áudio -->
+        <button id="soundToggle" onclick="toggleAudioSystem()" class="bg-white hover:bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue/80 dark:border-cyber-cyan/50 dark:hover:border-cyber-cyan p-4 rounded-full shadow-lg dark:shadow-neon-cyan transition-all duration-300 flex items-center justify-center text-cyber-cyan backdrop-blur-md" title="Ativar/Desativar Efeitos de Som">
+            <i id="soundIcon" class="fas fa-volume-mute text-lg"></i>
+        </button>
+        <!-- Voltar ao Topo -->
+        <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hidden bg-white hover:bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue/80 dark:border-cyber-purple/50 dark:hover:border-cyber-purple p-4 rounded-full shadow-lg dark:shadow-neon-purple transition-all duration-300 flex items-center justify-center text-cyber-purple backdrop-blur-md">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </div>
+
+    <!-- Modal Customizado Sem Uso de Confirm() Nativo -->
+    <div id="customModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl max-w-sm w-full p-6 shadow-2xl scanlines">
+            <div class="flex items-center gap-3 mb-4 text-cyber-cyan">
+                <i class="fas fa-exclamation-triangle text-2xl"></i>
+                <h3 class="font-tech font-bold tracking-wider text-base uppercase">Confirmação</h3>
+            </div>
+            <p id="modalMessage" class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                Deseja realizar esta ação?
+            </p>
+            <div class="flex gap-4 justify-end">
+                <button onclick="closeModal(false)" class="px-4 py-2 text-xs font-tech font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white">Cancelar</button>
+                <button onclick="closeModal(true)" class="px-5 py-2.5 text-xs font-tech font-bold rounded-xl bg-cyber-pink hover:bg-cyber-pink/80 text-white shadow-md dark:shadow-neon-pink">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-40 bg-white/75 dark:bg-cyber-bg/70 backdrop-blur-md border-b border-slate-200 dark:border-cyber-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logotipo do Evento e Etec Darcy -->
+            <a href="#/inicio" onclick="navigateTo('inicio')" class="flex items-center gap-3 group">
+                <div class="relative w-12 h-12 flex items-center justify-center bg-gradient-to-tr from-cyber-cyan to-cyber-purple rounded-lg p-[1.5px] shadow-md dark:shadow-neon-cyan group-hover:scale-105 transition-all duration-300">
+                    <div class="w-full h-full bg-white dark:bg-cyber-bg rounded-md flex items-center justify-center overflow-hidden">
+                        <img src="https://fetecdarcy.github.io/infotec2025/img/logo-etec.png" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fetecdarcy/infotec2025/main/img/logo-etec.png';" alt="ETEC Logo" class="w-9 h-9 object-contain">
+                    </div>
+                </div>
+                <div>
+                    <span class="font-tech font-bold text-xl tracking-wider text-slate-800 dark:text-slate-100 group-hover:text-cyber-cyan transition-colors">FETEC<span class="text-cyber-cyan font-extrabold">2025</span></span>
+                    <p class="text-[9px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-tech">Etec Darcy Pereira</p>
+                </div>
+            </a>
+
+            <!-- Menu de Links de Navegação SPA -->
+            <nav id="desktop-nav" class="hidden md:flex items-center gap-8 font-tech text-sm tracking-wider">
+                <a href="#/inicio" onclick="navigateTo('inicio')" data-view="inicio" class="nav-link text-cyber-cyan py-2 border-b-2 border-cyber-cyan transition-all font-bold">Início</a>
+                <a href="#/atracoes" onclick="navigateTo('atracoes')" data-view="atracoes" class="nav-link text-slate-500 dark:text-slate-400 hover:text-cyber-cyan py-2 border-b-2 border-transparent hover:border-cyber-cyan transition-all">Atrações</a>
+                <a href="#/programacao" onclick="navigateTo('programacao')" data-view="programacao" class="nav-link text-slate-500 dark:text-slate-400 hover:text-cyber-cyan py-2 border-b-2 border-transparent hover:border-cyber-cyan transition-all">Programação & Mapa</a>
+                <a href="#/mural" onclick="navigateTo('mural')" data-view="mural" class="nav-link text-slate-500 dark:text-slate-400 hover:text-cyber-cyan py-2 border-b-2 border-transparent hover:border-cyber-cyan transition-all">Mural</a>
+            </nav>
+
+            <!-- Botão Vestibulinho -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="https://www.vestibulinhoetec.com.br" target="_blank" class="px-5 py-2.5 rounded-lg border border-cyber-purple text-xs text-cyber-purple hover:bg-cyber-purple hover:text-white transition-all duration-300 font-tech flex items-center gap-2 shadow-sm dark:shadow-neon-purple/25 hover:shadow-neon-purple">
+                    <i class="fas fa-graduation-cap"></i> Vestibulinho Etec
+                </a>
+            </div>
+
+            <!-- Hambúrguer Mobile -->
+            <button id="mobileMenuBtn" class="md:hidden text-slate-500 dark:text-slate-400 hover:text-cyber-cyan focus:outline-none transition-colors">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu de Navegação para Celulares -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-cyber-bg border-b border-slate-200 dark:border-cyber-border px-4 py-6 flex flex-col gap-4 font-tech tracking-wide text-center">
+            <a href="#/inicio" onclick="navigateTo('inicio')" class="mobile-link text-slate-700 dark:text-slate-300 hover:text-cyber-cyan py-2">Início</a>
+            <a href="#/atracoes" onclick="navigateTo('atracoes')" class="mobile-link text-slate-700 dark:text-slate-300 hover:text-cyber-cyan py-2">Atrações</a>
+            <a href="#/programacao" onclick="navigateTo('programacao')" class="mobile-link text-slate-700 dark:text-slate-300 hover:text-cyber-cyan py-2">Programação & Mapa</a>
+            <a href="#/mural" onclick="navigateTo('mural')" class="mobile-link text-slate-700 dark:text-slate-300 hover:text-cyber-cyan py-2">Mural</a>
+            <div class="h-[1px] bg-slate-200 dark:bg-cyber-border w-2/3 mx-auto my-2"></div>
+            <a href="https://www.vestibulinhoetec.com.br" target="_blank" class="py-2.5 rounded-lg bg-cyber-purple text-xs text-white max-w-xs mx-auto w-full">Vestibulinho Etec</a>
+        </div>
+    </header>
+
+    <!-- Canvas de rede estelar em segundo plano -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden h-[120vh]">
+        <canvas id="constellationCanvas" class="w-full h-full opacity-40 dark:opacity-50"></canvas>
+    </div>
+
+    <main class="flex-grow pt-24 z-10 w-full">
+
+        <!-- ================= ABRE: VIEW INÍCIO ================= -->
+        <div id="view-inicio" class="page-view flex flex-col items-center">
+            
+            <!-- Banner / Hero Section -->
+            <section class="relative py-12 md:py-24 min-h-[75vh] flex items-center px-4 sm:px-6 lg:px-8 overflow-hidden w-full max-w-7xl mx-auto">
+                <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Lado Esquerdo do Banner -->
+                    <div class="lg:col-span-7 flex flex-col items-start text-left relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan text-xs font-tech font-semibold tracking-wider mb-6 animate-pulse shadow-sm dark:shadow-neon-cyan/10">
+                            <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-ping"></span>
+                            EXPOSIÇÃO DE TECNOLOGIA DA ETEC DARCY PEREIRA
+                        </div>
+
+                        <h1 class="font-tech text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight tracking-tight">
+                            FETEC 2025 <br class="hidden sm:inline">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink glow-cyan">
+                                Ideias em Tecnologia
+                            </span>
+                        </h1>
+
+                        <p class="mt-6 text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Venha se inspirar na feira que transforma ideias em tecnologia! Projetos autorais, desenvolvimento de jogos, robótica aplicada, oficinas, sustentabilidade e muita criatividade dos alunos e professores da Etec Darcy Pereira de Moraes, em Itapetininga-SP.
+                        </p>
+
+                        <!-- Console de Status Realtime -->
+                        <div class="mt-8 bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue/80 dark:border-cyber-border rounded-xl p-4 w-full max-w-xl flex items-center gap-4 text-xs font-tech text-slate-600 dark:text-slate-400 scanlines shadow-inner">
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
+                            <div class="flex-1">
+                                <span class="text-slate-800 dark:text-slate-300 font-semibold">FETEC HUB: DISPONÍVEL</span>
+                                <div class="w-full bg-slate-300 dark:bg-slate-800 h-1 rounded-full mt-1.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyber-cyan to-cyber-purple h-full w-[100%]"></div>
+                                </div>
+                            </div>
+                            <div class="hidden sm:block text-right">
+                                <span class="text-cyber-purple">V_2025</span>
+                            </div>
+                        </div>
+
+                        <!-- Chamadas para Ação (CTAs) -->
+                        <div class="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                            <a href="#/atracoes" onclick="navigateTo('atracoes')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white font-tech font-bold text-sm tracking-widest hover:scale-105 transition-all duration-300 shadow-lg dark:shadow-neon-cyan hover:shadow-neon-purple flex items-center justify-center gap-2">
+                                VER DESTAQUES <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#/programacao" onclick="navigateTo('programacao')" class="px-8 py-4 rounded-xl bg-white dark:bg-cyber-darkBlue border border-slate-200 dark:border-cyber-border hover:border-cyber-cyan dark:hover:border-cyber-cyan text-slate-700 dark:text-slate-300 hover:text-cyber-cyan dark:hover:text-white font-tech font-bold text-sm tracking-widest hover:bg-slate-100 dark:hover:bg-cyber-cyan/10 transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                                <i class="far fa-map text-cyber-cyan"></i> VER MAPA DO EVENTO
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Imagem Decorativa do Lado Direito -->
+                    <div class="lg:col-span-5 relative flex items-center justify-center min-h-[350px]">
+                        <div class="absolute w-72 h-72 bg-cyber-cyan/10 rounded-full blur-3xl animate-float"></div>
+                        <div class="relative z-10 w-80 h-80 rounded-2xl border border-slate-200 dark:border-cyber-cyan/50 p-3 bg-white dark:bg-cyber-darkBlue/90 shadow-xl dark:shadow-neon-cyan overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=600" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/06b6d4?text=FETEC+2025';" alt="Exposição de Tecnologia" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+                                <p class="font-tech text-cyber-cyan text-xs font-bold">EXPO TECNOLÓGICA</p>
+                                <h3 class="font-tech font-bold text-lg text-white">FETEC ETEC DARCY</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white dark:bg-cyber-card/85 backdrop-blur-md border border-slate-200 dark:border-cyber-border rounded-2xl p-6 sm:p-8 shadow-md dark:shadow-2xl">
+                    <div class="flex flex-col items-center justify-center text-center p-3 border-r border-slate-200 dark:border-cyber-border/40 last:border-0">
+                        <span class="text-3xl sm:text-4xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-blue-500">+ de 50</span>
+                        <span class="text-[10px] sm:text-xs font-tech tracking-wider text-slate-500 dark:text-slate-400 mt-2 uppercase">Projetos Autorais</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center p-3 border-r border-slate-200 dark:border-cyber-border/40 last:border-0">
+                        <span class="text-3xl sm:text-4xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-purple to-cyber-pink">3 Turmas</span>
+                        <span class="text-[10px] sm:text-xs font-tech tracking-wider text-slate-500 dark:text-slate-400 mt-2 uppercase">Informática Etec</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center p-3 border-r border-slate-200 dark:border-cyber-border/40 last:border-0">
+                        <span class="text-3xl sm:text-4xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-teal-400">Gratuito</span>
+                        <span class="text-[10px] sm:text-xs font-tech tracking-wider text-slate-500 dark:text-slate-400 mt-2 uppercase">Entrada Livre</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center p-3 last:border-0">
+                        <span class="text-3xl sm:text-4xl font-tech font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-500">Aberto</span>
+                        <span class="text-[10px] sm:text-xs font-tech tracking-wider text-slate-500 dark:text-slate-400 mt-2 uppercase">A Todos Públicos</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Auxiliar Explicativa de Diferenciais -->
+            <section class="py-12 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-cyan/15 text-cyber-cyan dark:text-cyber-cyan border border-cyber-cyan/30 text-xs font-tech mb-4 font-semibold">
+                        <i class="fas fa-question-circle"></i> POR QUE VISITAR A FETEC?
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-black text-slate-900 dark:text-white tracking-wide">
+                        Não é Só Ver Projetos. É Vivenciar.
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        Converse com quem colocou a mão na massa, entenda processos inovadores, descubra caminhos fascinantes na tecnologia e saia com ideias incríveis para aplicar imediatamente.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pilar 1 -->
+                    <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl p-6 hover:border-cyber-cyan dark:hover:border-cyber-cyan transition-all duration-300 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan flex items-center justify-center text-cyber-cyan text-xl mb-6 shadow-sm">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="font-tech text-lg text-slate-900 dark:text-white font-bold">Jogos e Web</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                            Experimente em tempo real jogos criados do absoluto zero e navegue por sites e aplicações web modernos desenvolvidos inteiramente pelos alunos técnicos.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl p-6 hover:border-cyber-purple dark:hover:border-cyber-purple transition-all duration-300 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-cyber-purple/10 border border-cyber-purple flex items-center justify-center text-cyber-purple text-xl mb-6 shadow-sm">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="font-tech text-lg text-slate-900 dark:text-white font-bold">Robótica e Arduino</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                            Veja robôs, sensores eletrônicos inteligentes e sistemas automatizados operando ao vivo, demonstrando a tecnologia transformando a indústria.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl p-6 hover:border-cyber-pink dark:hover:border-cyber-pink transition-all duration-300 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-cyber-pink/10 border border-cyber-pink flex items-center justify-center text-cyber-pink text-xl mb-6 shadow-sm">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="font-tech text-lg text-slate-900 dark:text-white font-bold">Oficinas e Talks</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                            Inscreva-se em pequenos workshops práticos e rodas de conversa dinâmicas para expandir seu conhecimento acadêmico e técnico.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ================= FECHA: VIEW INÍCIO ================= -->
+
+
+        <!-- ================= ABRE: VIEW ATRAÇÕES ================= -->
+        <div id="view-atracoes" class="page-view hidden flex flex-col items-center">
+            <section class="py-12 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-purple/15 text-cyber-purple border border-cyber-purple/30 text-xs font-tech mb-4 font-semibold">
+                        <i class="fas fa-lightbulb"></i> PROJETOS & EXPOSIÇÕES
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-black text-slate-900 dark:text-white tracking-wide">
+                        Principais Atrações
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        Explore os estandes e exibições incríveis mapeados para a FETEC 2025. Use o painel interativo abaixo para buscar por temas ou filtrar por categorias específicas.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                        <div class="relative w-full sm:max-w-xs">
+                            <input type="text" id="searchExhibitInput" oninput="searchExhibits()" placeholder="Buscar atração..." class="w-full bg-white dark:bg-cyber-darkBlue border border-slate-200 dark:border-cyber-border rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 text-xs font-tech focus:outline-none focus:border-cyber-cyan transition-colors">
+                            <span class="absolute right-4 top-3 text-slate-400"><i class="fas fa-search text-xs"></i></span>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 font-tech text-[10px] sm:text-xs">
+                            <button onclick="filterExhibits('all')" id="btn-all" class="filter-btn px-4 py-2 rounded-lg border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all duration-300 shadow-sm dark:shadow-neon-cyan">
+                                TODOS
+                            </button>
+                            <button onclick="filterExhibits('Tecnologia')" id="btn-Tecnologia" class="filter-btn px-4 py-2 rounded-lg border border-slate-300 dark:border-cyber-border hover:border-cyber-cyan text-slate-700 dark:text-slate-300 hover:text-white hover:bg-cyber-cyan dark:hover:bg-transparent transition-all duration-300">
+                                TECNOLOGIA
+                            </button>
+                            <button onclick="filterExhibits('Sustentabilidade')" id="btn-Sustentabilidade" class="filter-btn px-4 py-2 rounded-lg border border-slate-300 dark:border-cyber-border hover:border-cyber-cyan text-slate-700 dark:text-slate-300 hover:text-white hover:bg-cyber-cyan dark:hover:bg-transparent transition-all duration-300">
+                                SUSTENTABILIDADE
+                            </button>
+                            <button onclick="filterExhibits('Humanas')" id="btn-Humanas" class="filter-btn px-4 py-2 rounded-lg border border-slate-300 dark:border-cyber-border hover:border-cyber-cyan text-slate-700 dark:text-slate-300 hover:text-white hover:bg-cyber-cyan dark:hover:bg-transparent transition-all duration-300">
+                                HUMANAS & OUTROS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Dinâmica de Atrações -->
+                <div id="exhibitsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Os cards serão criados/gerenciados via Javascript a partir dos dados unificados -->
+                </div>
+            </section>
+        </div>
+        <!-- ================= FECHA: VIEW ATRAÇÕES ================= -->
+
+
+        <!-- ================= ABRE: VIEW PROGRAMAÇÃO ================= -->
+        <div id="view-programacao" class="page-view hidden flex flex-col items-center">
+            <section class="py-12 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 text-xs font-tech mb-4 font-semibold">
+                        <i class="far fa-calendar-alt"></i> CRONOGRAMA & MAPA
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-black text-slate-900 dark:text-white tracking-wide">
+                        Sua Jornada na FETEC
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        Não perca nenhuma atividade do evento! Veja a programação oficial abaixo, configure lembretes rápidos e localize-se com facilidade por meio de nosso mapa oficial.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Lado Esquerdo: Linha do Tempo da Programação -->
+                    <div class="lg:col-span-6 flex flex-col gap-6">
+                        <h3 class="font-tech text-lg font-bold text-cyber-cyan border-b border-slate-200 dark:border-cyber-border pb-2 flex items-center gap-2">
+                            <i class="fas fa-clock"></i> Cronograma de Atividades
+                        </h3>
+
+                        <!-- Alternadores de Dia -->
+                        <div class="flex gap-4 font-tech text-xs tracking-wider">
+                            <button id="btnDay1" onclick="switchDay(1)" class="px-5 py-2.5 rounded-lg border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all duration-300 shadow-md">
+                                DIA 1: 07 de Outubro
+                            </button>
+                            <button id="btnDay2" onclick="switchDay(2)" class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-cyber-border text-slate-700 dark:text-slate-300 hover:border-cyber-cyan transition-all duration-300">
+                                DIA 2: 08 de Outubro
+                            </button>
+                        </div>
+
+                        <!-- Blocos de Horário - Dia 1 -->
+                        <div id="timelineDay1" class="space-y-6 mt-4">
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-cyan text-sm font-bold min-w-[70px]">
+                                    08:00
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Abertura Solene</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Boas-vindas oficiais aos visitantes, alunos e autoridades da Etec Darcy Pereira de Moraes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-cyan text-sm font-bold min-w-[70px]">
+                                    09:30
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Visitação Guiada e Palestras Express</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Início das exposições em todos os estandes, arenas interativas e salas makers com monitores dedicados.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-cyan text-sm font-bold min-w-[70px]">
+                                    14:00
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Oficinas Mão na Massa</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Oficinas abertas e experimentos práticos e rápidos para visitantes de todas as faixas etárias.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Blocos de Horário - Dia 2 -->
+                        <div id="timelineDay2" class="space-y-6 mt-4 hidden">
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-purple text-sm font-bold min-w-[70px]">
+                                    08:00
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Início do Segundo Dia</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Reabertura oficial dos estandes e recepção de novas turmas e convidados de Itapetininga e região.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-purple text-sm font-bold min-w-[70px]">
+                                    13:30
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Mostra Especial de Tecnologia</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Apresentações dedicadas de Robótica Avançada, Inteligência Artificial e Biotecnologia sustentável.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-xl p-5 relative overflow-hidden flex gap-4">
+                                <div class="font-tech text-cyber-purple text-sm font-bold min-w-[70px]">
+                                    16:00
+                                </div>
+                                <div>
+                                    <h4 class="font-tech text-sm font-bold text-slate-800 dark:text-white">Solenidade de Encerramento</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                        Agradecimentos formais, premiações dos projetos de destaque e considerações finais.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botão de Sincronização Google Agenda -->
+                        <div class="mt-4">
+                            <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=FETEC+2025+-+Etec+Darcy+Pereira&dates=20251007T110000Z/20251008T200000Z&details=Feira+de+Tecnologia+da+Etec+Darcy+Pereira+de+Moraes.+Projetos,+jogos,+rob%C3%B3tica+e+inovando+ideias.&location=Etec+Darcy+Pereira+de+Moraes+-+Itapetininga-SP&sf=true&output=xml" target="_blank" class="px-6 py-3.5 rounded-xl border border-cyber-purple/50 text-cyber-purple text-xs font-tech font-bold hover:bg-cyber-purple hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fab fa-google"></i> ADICIONAR AO GOOGLE AGENDA
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: Mapa Interativo do Evento -->
+                    <div class="lg:col-span-6 flex flex-col gap-6">
+                        <h3 class="font-tech text-lg font-bold text-cyber-purple border-b border-slate-200 dark:border-cyber-border pb-2 flex items-center gap-2">
+                            <i class="fas fa-map-marked-alt"></i> Mapa do Evento
+                        </h3>
+
+                        <div class="relative bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl overflow-hidden shadow-lg p-3 group">
+                            <!-- Prévia Gráfica do Mapa -->
+                            <div class="h-80 w-full overflow-hidden rounded-xl bg-slate-900 relative">
+                                <img src="https://raw.githubusercontent.com/fetecdarcy/landingpage-fetec2025/main/assets/mapa-fetec.png" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0b1329/06b6d4?text=Mapa+FETEC+2025';" alt="Mapa Oficial FETEC 2025" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/50 opacity-100 group-hover:opacity-0 transition-opacity duration-300 flex items-center justify-center text-center p-4">
+                                    <div>
+                                        <i class="fas fa-search-plus text-3xl text-cyber-cyan mb-2"></i>
+                                        <p class="font-tech text-xs text-white">Toque ou passe o mouse para ampliar o mapa</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Botões do Mapa -->
+                            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                                <a href="https://raw.githubusercontent.com/fetecdarcy/landingpage-fetec2025/main/assets/mapa-fetec.pdf" target="_blank" class="flex-1 px-5 py-3 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan text-cyber-cyan hover:text-cyber-bg border border-cyber-cyan/30 text-xs font-tech font-bold text-center transition-all duration-300">
+                                    <i class="fas fa-file-pdf"></i> ABRIR MAPA EM PDF
+                                </a>
+                                <a href="https://maps.app.goo.gl/9CBybXmZszjZ1A2M7" target="_blank" class="flex-1 px-5 py-3 rounded-xl bg-cyber-purple/10 hover:bg-cyber-purple text-cyber-purple hover:text-white border border-cyber-purple/30 text-xs font-tech font-bold text-center transition-all duration-300">
+                                    <i class="fas fa-location-arrow"></i> VER COMO CHEGAR (MAPS)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ================= FECHA: VIEW PROGRAMAÇÃO ================= -->
+
+
+        <!-- ================= ABRE: VIEW MURAL (GUESTBOOK) ================= -->
+        <div id="view-mural" class="page-view hidden flex flex-col items-center">
+            <section class="py-12 px-4 sm:px-6 lg:px-8 w-full max-w-4xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 text-xs font-tech mb-4 font-bold">
+                        <i class="fas fa-comments"></i> FEEDBACK DO VISITANTE
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-black text-slate-900 dark:text-white tracking-wide">
+                        Mural de Transmissão
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        Deixe uma mensagem para os organizadores e expositores da FETEC 2025, expresse o seu incentivo ou relate suas percepções do evento. Suas observações serão publicadas no painel dinâmico!
+                    </p>
+                </div>
+
+                <!-- Painel de Terminal Eletrônico para Envios -->
+                <div class="bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl overflow-hidden shadow-xl p-6 sm:p-8 mb-12 scanlines">
+                    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-cyber-border pb-4 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-cyber-cyan animate-pulse"></div>
+                        <span class="font-tech text-xs tracking-widest text-cyber-cyan">MURAL_TRANSMISSAO.SH</span>
+                    </div>
+
+                    <form id="commentForm" onsubmit="handleCommentSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="commentAuthor" class="block text-xs font-tech text-slate-500 dark:text-slate-400 tracking-wider mb-2">SEU NOME / CODINOME</label>
+                                <input type="text" id="commentAuthor" required placeholder="Ex: Visitante_Inovador" class="w-full bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue dark:border-cyber-border rounded-xl px-4 py-3.5 text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:border-cyber-cyan transition-colors">
+                            </div>
+                            <div>
+                                <label for="commentTag" class="block text-xs font-tech text-slate-500 dark:text-slate-400 tracking-wider mb-2">VÍNCULO</label>
+                                <select id="commentTag" class="w-full bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue dark:border-cyber-border rounded-xl px-4 py-3.5 text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:border-cyber-cyan transition-colors">
+                                    <option value="Visitante">Visitante</option>
+                                    <option value="Ex-Aluno">Ex-Aluno(a) / Alumni</option>
+                                    <option value="Estudante Etec">Estudante Etec</option>
+                                    <option value="Professor">Docente / Professor</option>
+                                    <option value="Profissional de TI">Profissional de TI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="commentText" class="block text-xs font-tech text-slate-500 dark:text-slate-400 tracking-wider mb-2">MENSAGEM DE INCENTIVO</label>
+                            <textarea id="commentText" required rows="4" placeholder="Adorei os experimentos de física e a interatividade dos robôs..." class="w-full bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue dark:border-cyber-border rounded-xl px-4 py-3.5 text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:border-cyber-cyan transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cyber-cyan hover:bg-cyber-cyan/80 text-cyber-bg font-tech font-bold text-xs tracking-wider transition-all duration-300 shadow-md dark:shadow-neon-cyan flex items-center justify-center gap-2">
+                            TRANSMITIR MENSAGEM <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Painel de Transmissões Recentes -->
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-tech text-xs tracking-widest text-slate-500">MURAL DE ENVIOS RECENTES</span>
+                        <button onclick="requestClearGuestbook()" class="text-slate-500 hover:text-red-400 text-xs font-tech flex items-center gap-1 transition-colors">
+                            <i class="fas fa-trash-alt"></i> Limpar Mural Local
+                        </button>
+                    </div>
+
+                    <div id="commentsFeed" class="space-y-4">
+                        <!-- Comentário Padrão Oficial -->
+                        <div class="bg-white dark:bg-cyber-card/60 border border-slate-200 dark:border-cyber-border rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-cyber-purple/20 border border-cyber-purple flex items-center justify-center text-cyber-purple font-tech text-xs font-bold">
+                                        F
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-slate-850 dark:text-white font-tech">Comissão Organizadora FETEC</h4>
+                                        <span class="text-[10px] font-tech text-cyber-purple bg-cyber-purple/10 px-2 py-0.5 rounded-md border border-cyber-purple/20">Administrador</span>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-tech text-slate-500">Fixado</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                                Sejam todos muito bem-vindos à FETEC 2025! O propósito deste space é celebrar a inovação técnica e a união entre as áreas de desenvolvimento tecnológico e sustentabilidade de nossos alunos. Deixe seu feedback!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ================= FECHA: VIEW MURAL ================= -->
+
+    </main>
+
+    <footer class="bg-white dark:bg-cyber-darkBlue border-t border-slate-200 dark:border-cyber-border relative z-10 py-12 px-4 sm:px-6 lg:px-8 w-full mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                    <span class="font-tech font-bold text-lg text-slate-800 dark:text-white">FETEC <span class="text-cyber-cyan">2025</span></span>
+                </div>
+                <p class="text-xs text-slate-500 font-tech">ETEC Darcy Pereira de Moraes • Itapetininga, SP</p>
+                <p class="text-[10px] text-slate-500 mt-1">Desenvolvido com carinho para inspirar criatividade e automação.</p>
+            </div>
+
+            <!-- Redes Sociais e Portais ETEC -->
+            <div class="flex items-center gap-6 text-slate-400 dark:text-slate-400">
+                <a href="https://github.com/fetecdarcy" target="_blank" class="hover:text-cyber-cyan transition-colors text-xl" title="Github Darcy Etec">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.instagram.com/gabwdesgn" target="_blank" class="hover:text-cyber-purple transition-colors text-xl" title="Designer no Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://fetecdarcy.github.io/landingpage-fetec2025/" target="_blank" class="hover:text-cyber-pink transition-colors text-xl" title="Website Original">
+                    <i class="fas fa-globe"></i>
+                </a>
+            </div>
+
+            <!-- Informações Institucionais do Centro Paula Souza -->
+            <div class="text-center md:text-right font-tech text-[10px] text-slate-500">
+                <p>© 2025 — FETEC • Etec Darcy Pereira de Moraes.</p>
+                <p class="mt-1">Governo do Estado de São Paulo • Centro Paula Souza</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATASET OFICIAL: Todas as atrações e projetos mapeados do site ---
+        const listExhibitsData = [
+            {
+                title: "Experimentos de Física",
+                desc: "Demonstrações práticas, divertidas e interativas mostrando na prática a aplicação das principais leis clássicas da física.",
+                category: "Tecnologia",
+                icon: "fa-atom",
+                badge: "Ciências Exatas"
+            },
+            {
+                title: "Da Árvore ao Papel",
+                desc: "Conheça detalhadamente o fascinante processo de produção de papel de forma ecológica e sustentável.",
+                category: "Sustentabilidade",
+                icon: "fa-tree",
+                badge: "Florestal"
+            },
+            {
+                title: "Produção de Papel e Equilíbrio Ambiental",
+                desc: "Uma análise reflexiva e científica sobre os impactos no equilíbrio ambiental e as soluções de preservação industrial.",
+                category: "Sustentabilidade",
+                icon: "fa-seedling",
+                badge: "Meio Ambiente"
+            },
+            {
+                title: "Justiça em Ação",
+                desc: "Apresentações dinâmicas sobre processos, diretrizes e conceitos essenciais que compõem o universo jurídico brasileiro.",
+                category: "Humanas",
+                icon: "fa-gavel",
+                badge: "Cidadania"
+            },
+            {
+                title: "Marketing da Coca-Cola",
+                desc: "Estudo mercadológico focado nas estratégias inovadoras e campanhas históricas promovidas por esta gigante mundial de bebidas.",
+                category: "Humanas",
+                icon: "fa-ad",
+                badge: "Publicidade"
+            },
+            {
+                title: "Robótica e Arduino",
+                desc: "Projetos práticos de robótica, sensores avançados e automação doméstica elaborados na plataforma aberta Arduino.",
+                category: "Tecnologia",
+                icon: "fa-robot",
+                badge: "Hardware & Código"
+            },
+            {
+                title: "Tecnologia do Carro Elétrico BYD",
+                desc: "Exposição detalhada das diretrizes inovadoras de engenharia elétrica por trás dos modernos veículos eletrificados da BYD.",
+                category: "Tecnologia",
+                icon: "fa-car-battery",
+                badge: "Automotivo"
+            },
+            {
+                title: "Suzano: Inovação e Biotecnologia",
+                desc: "Exibição das mais recentes inovações biotecnológicas aliadas à gestão consciente de plantações renováveis e sustentáveis.",
+                category: "Sustentabilidade",
+                icon: "fa-dna",
+                badge: "Biotecnologia"
+            },
+            {
+                title: "Sala Maker: Inscrição Vestibulinho",
+                desc: "Um espaço para esclarecer dúvidas acadêmicas, conhecer as matrizes curriculares e já realizar sua inscrição direta no Vestibulinho Etec.",
+                category: "Tecnologia",
+                icon: "fa-tools",
+                badge: "Vestibulinho"
+            }
+        ];
+
+        // --- 1. SPA Router State Management (Sistema de Troca de Páginas Virtuais) ---
+        const validViews = ['inicio', 'atracoes', 'programacao', 'mural'];
+        
+        function navigateTo(targetView) {
+            if (!validViews.includes(targetView)) {
+                targetView = 'inicio';
+            }
+
+            // Reproduz efeito sonoro de transição futurista ao mudar de tela
+            playBeep(480, 'triangle', 0.08);
+
+            // Esconde todas as telas
+            validViews.forEach(viewId => {
+                const element = document.getElementById(`view-${viewId}`);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+
+            // Mostra a tela selecionada
+            const activeElement = document.getElementById(`view-${targetView}`);
+            if (activeElement) {
+                activeElement.classList.remove('hidden');
+            }
+
+            // Atualiza o estado visual do menu ativo
+            const desktopLinks = document.querySelectorAll('#desktop-nav .nav-link');
+            desktopLinks.forEach(link => {
+                const linkView = link.getAttribute('data-view');
+                if (linkView === targetView) {
+                    link.className = "nav-link text-cyber-cyan py-2 border-b-2 border-cyber-cyan transition-all font-bold";
+                } else {
+                    link.className = "nav-link text-slate-500 dark:text-slate-400 hover:text-cyber-cyan py-2 border-b-2 border-transparent hover:border-cyber-cyan transition-all";
+                }
+            });
+
+            // Reseta a rolagem da tela para o topo
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // Atualiza a hash URL de navegação no navegador
+            if (window.location.hash !== `#/${targetView}`) {
+                window.location.hash = `/${targetView}`;
+            }
+
+            // Fecha o menu hamburguer caso esteja ativo no celular
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Listener de navegação por botões avançar/voltar do navegador
+        window.addEventListener('hashchange', () => {
+            const currentHash = window.location.hash.replace('#/', '').replace('#', '');
+            navigateTo(currentHash);
+        });
+
+
+        // --- 2. Synthesizer Sound System (Web Audio API para Sons Tecnológicos) ---
+        let audioCtx = null;
+        let audioSystemActive = false;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playBeep(frequency, type = 'sine', duration = 0.1, volume = 0.08) {
+            if (!audioSystemActive) return;
+            try {
+                initAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio synthesis bypassed: ", e);
+            }
+        }
+
+        function toggleAudioSystem() {
+            audioSystemActive = !audioSystemActive;
+            const soundIcon = document.getElementById('soundIcon');
+            const soundBtn = document.getElementById('soundToggle');
+
+            if (audioSystemActive) {
+                initAudioContext();
+                soundIcon.className = "fas fa-volume-up text-lg";
+                soundBtn.className = "bg-cyber-cyan/20 border border-cyber-cyan hover:border-cyber-cyan p-4 rounded-full shadow-neon-cyan transition-all duration-300 flex items-center justify-center text-cyber-cyan backdrop-blur-md";
+                playBeep(600, 'sine', 0.2);
+            } else {
+                soundIcon.className = "fas fa-volume-mute text-lg";
+                soundBtn.className = "bg-white hover:bg-slate-100 border border-slate-200 dark:bg-cyber-darkBlue/80 dark:border-cyber-cyan/50 dark:hover:border-cyber-cyan p-4 rounded-full shadow-lg dark:shadow-neon-cyan transition-all duration-300 flex items-center justify-center text-cyber-cyan backdrop-blur-md";
+            }
+        }
+
+
+        // --- 3. Light / Dark Mode Toggle Feature (Alternador Estético Claro/Escuro) ---
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('infotecTheme') || 'dark';
+            const htmlNode = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'light') {
+                htmlNode.classList.remove('dark');
+                htmlNode.classList.add('light');
+                themeIcon.className = "fas fa-moon text-lg";
+            } else {
+                htmlNode.classList.remove('light');
+                htmlNode.classList.add('dark');
+                themeIcon.className = "fas fa-sun text-lg";
+            }
+        }
+
+        function toggleThemeSystem() {
+            const htmlNode = document.documentElement;
+            const isDarkNow = htmlNode.classList.contains('dark');
+            playBeep(isDarkNow ? 400 : 700, 'sine', 0.15);
+
+            if (isDarkNow) {
+                localStorage.setItem('infotecTheme', 'light');
+            } else {
+                localStorage.setItem('infotecTheme', 'dark');
+            }
+            applySavedTheme();
+        }
+
+
+        // --- 4. Constellation Particle Canvas Background (Efeito de Rede de Dados Dinâmica) ---
+        const canvas = document.getElementById('constellationCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 160 };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            
+            const numParticles = Math.min(Math.floor(window.innerWidth / 15), 100);
+            for (let i = 0; i < numParticles; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    radius: Math.random() * 2.5 + 1,
+                    color: Math.random() > 0.5 ? '#06b6d4' : '#a855f7'
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        p.x -= dx * force * 0.03;
+                        p.y -= dy * force * 0.03;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? p.color : 'rgba(15, 23, 42, 0.4)';
+                ctx.fill();
+            });
+
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p1 = particles[i];
+                    const p2 = particles[j];
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = isDark ? `rgba(6, 182, 212, ${1 - dist / 120})` : `rgba(15, 23, 42, ${(1 - dist / 120) * 0.25})`;
+                        ctx.lineWidth = 0.4;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY + window.scrollY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        window.addEventListener('resize', () => {
+            initCanvas();
+        });
+
+
+        // --- 5. Rendering & Filtering Logic for Exhibits (Filtro Inteligente de Projetos) ---
+        let currentFilter = 'all';
+
+        function renderExhibits(filter = 'all', searchQuery = '') {
+            const grid = document.getElementById('exhibitsGrid');
+            grid.innerHTML = '';
+
+            const filteredData = listExhibitsData.filter(item => {
+                const matchesCategory = filter === 'all' || item.category === filter;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      item.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      item.badge.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filteredData.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-1 md:col-span-3 py-12 text-center text-slate-500 font-tech text-xs">
+                        Nenhum projeto encontrado para esta busca ou categoria.
+                    </div>
+                `;
+                return;
+            }
+
+            filteredData.forEach(item => {
+                let borderClass = 'hover:border-cyber-cyan/50 dark:hover:border-cyber-cyan/50';
+                let tagClass = 'bg-cyber-cyan/10 border-cyber-cyan text-cyber-cyan';
+                let iconWrapperClass = 'bg-cyber-cyan/10 border-cyber-cyan text-cyber-cyan';
+
+                if (item.category === 'Sustentabilidade') {
+                    borderClass = 'hover:border-green-500/50 dark:hover:border-green-500/50';
+                    tagClass = 'bg-green-500/10 border-green-500 text-green-500';
+                    iconWrapperClass = 'bg-green-500/10 border-green-500 text-green-500';
+                } else if (item.category === 'Humanas') {
+                    borderClass = 'hover:border-cyber-purple/50 dark:hover:border-cyber-purple/50';
+                    tagClass = 'bg-cyber-purple/10 border-cyber-purple text-cyber-purple';
+                    iconWrapperClass = 'bg-cyber-purple/10 border-cyber-purple text-cyber-purple';
+                }
+
+                const card = document.createElement('div');
+                card.className = `bg-white dark:bg-cyber-card border border-slate-200 dark:border-cyber-border rounded-2xl p-6 shadow-md transition-all duration-300 flex flex-col justify-between ${borderClass}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-sm ${iconWrapperClass}">
+                                <i class="fas ${item.icon}"></i>
+                            </div>
+                            <span class="border font-tech text-[9px] px-2 py-0.5 rounded-md font-bold ${tagClass}">${item.badge.toUpperCase()}</span>
+                        </div>
+                        <h3 class="font-tech text-base text-slate-900 dark:text-white font-bold">${item.title}</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed font-medium">
+                            ${item.desc}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-cyber-border/40 flex justify-between items-center text-[10px] font-tech text-slate-500">
+                        <span>Estande Oficial</span>
+                        <span class="text-cyber-cyan flex items-center gap-1 font-semibold"><i class="fas fa-certificate"></i> FETEC 2025</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterExhibits(category) {
+            currentFilter = category;
+            playBeep(440, 'triangle', 0.05);
+
+            // Atualiza visual dos botões de filtro
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-lg border border-slate-300 dark:border-cyber-border hover:border-cyber-cyan text-slate-700 dark:text-slate-300 hover:text-white hover:bg-cyber-cyan dark:hover:bg-transparent transition-all duration-300";
+            });
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "filter-btn px-4 py-2 rounded-lg border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all duration-300 shadow-sm dark:shadow-neon-cyan";
+            }
+
+            const searchVal = document.getElementById('searchExhibitInput').value;
+            renderExhibits(category, searchVal);
+        }
+
+        function searchExhibits() {
+            const searchVal = document.getElementById('searchExhibitInput').value;
+            renderExhibits(currentFilter, searchVal);
+        }
+
+
+        // --- 6. Timeline Day Switching System (Troca de Dias no Cronograma) ---
+        function switchDay(dayNum) {
+            playBeep(520, 'triangle', 0.06);
+            const btn1 = document.getElementById('btnDay1');
+            const btn2 = document.getElementById('btnDay2');
+            const line1 = document.getElementById('timelineDay1');
+            const line2 = document.getElementById('timelineDay2');
+
+            if (dayNum === 1) {
+                btn1.className = "px-5 py-2.5 rounded-lg border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all duration-300 shadow-md";
+                btn2.className = "px-5 py-2.5 rounded-lg border border-slate-300 dark:border-cyber-border text-slate-700 dark:text-slate-300 hover:border-cyber-cyan transition-all duration-300";
+                line1.classList.remove('hidden');
+                line2.classList.add('hidden');
+            } else {
+                btn2.className = "px-5 py-2.5 rounded-lg border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all duration-300 shadow-md";
+                btn1.className = "px-5 py-2.5 rounded-lg border border-slate-300 dark:border-cyber-border text-slate-700 dark:text-slate-300 hover:border-cyber-cyan transition-all duration-300";
+                line2.classList.remove('hidden');
+                line1.classList.add('hidden');
+            }
+        }
+
+
+        // --- 7. Custom Modal Control (Sem alertas/confirm nativos!) ---
+        let modalResolveCallback = null;
+
+        function openModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').classList.remove('hidden');
+            playBeep(350, 'sawtooth', 0.15);
+            return new Promise((resolve) => {
+                modalResolveCallback = resolve;
+            });
+        }
+
+        function closeModal(result) {
+            document.getElementById('customModal').classList.add('hidden');
+            playBeep(result ? 600 : 300, 'sine', 0.1);
+            if (modalResolveCallback) {
+                modalResolveCallback(result);
+            }
+        }
+
+
+        // --- 8. Guestbook Comments System (Mural Persistente via LocalStorage) ---
+        function loadComments() {
+            const feed = document.getElementById('commentsFeed');
+            const storedComments = JSON.parse(localStorage.getItem('fetecComments') || '[]');
+
+            // Mensagem oficial sempre fixada no topo
+            feed.innerHTML = `
+                <div class="bg-white dark:bg-cyber-card/60 border border-slate-200 dark:border-cyber-border rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-cyber-purple/20 border border-cyber-purple flex items-center justify-center text-cyber-purple font-tech text-xs font-bold">
+                                F
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-850 dark:text-white font-tech">Comissão Organizadora FETEC</h4>
+                                <span class="text-[10px] font-tech text-cyber-purple bg-cyber-purple/10 px-2 py-0.5 rounded-md border border-cyber-purple/20">Administrador</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-tech text-slate-500">Fixado</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                        Sejam todos muito bem-vindos à FETEC 2025! O propósito deste space é celebrar a inovação técnica e a união entre as áreas de desenvolvimento tecnológico e sustentabilidade de nossos alunos. Deixe seu feedback!
+                    </p>
+                </div>
+            `;
+
+            storedComments.forEach(comment => {
+                const container = document.createElement('div');
+                container.className = "bg-white dark:bg-cyber-card/60 border border-slate-200 dark:border-cyber-border rounded-2xl p-6 flex flex-col gap-4 shadow-sm";
+                
+                const initials = comment.author ? comment.author.charAt(0).toUpperCase() : 'U';
+                const tagColorClass = getTagColorClass(comment.tag);
+
+                container.innerHTML = `
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-cyber-cyan/20 border border-cyber-cyan flex items-center justify-center text-cyber-cyan font-tech text-xs font-bold">
+                                ${initials}
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-850 dark:text-white font-tech">${comment.author}</h4>
+                                <span class="text-[10px] font-tech ${tagColorClass} px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700/50">
+                                    ${comment.tag}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-tech text-slate-500">${comment.time || 'Agora mesmo'}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                        ${comment.text}
+                    </p>
+                `;
+                feed.appendChild(container);
+            });
+        }
+
+        function getTagColorClass(tag) {
+            switch(tag) {
+                case 'Visitante': return 'text-slate-600 bg-slate-100 dark:text-slate-300 dark:bg-slate-800/40';
+                case 'Ex-Aluno': return 'text-teal-600 bg-teal-50 dark:text-teal-400 dark:bg-teal-400/10';
+                case 'Estudante Etec': return 'text-cyber-cyan bg-cyber-cyan/10';
+                case 'Professor': return 'text-cyber-purple bg-cyber-purple/10';
+                case 'Profissional de TI': return 'text-cyber-pink bg-cyber-pink/10';
+                default: return 'text-slate-500 bg-slate-100 dark:text-slate-400 dark:bg-slate-800/40';
+            }
+        }
+
+        function handleCommentSubmit(event) {
+            event.preventDefault();
+            const author = document.getElementById('commentAuthor').value;
+            const tag = document.getElementById('commentTag').value;
+            const text = document.getElementById('commentText').value;
+
+            const storedComments = JSON.parse(localStorage.getItem('fetecComments') || '[]');
+            
+            const newComment = {
+                author: author.replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+                tag: tag,
+                text: text.replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+                time: "Transmitido agora"
+            };
+
+            storedComments.unshift(newComment);
+            localStorage.setItem('fetecComments', JSON.stringify(storedComments));
+
+            document.getElementById('commentAuthor').value = "";
+            document.getElementById('commentText').value = "";
+
+            playBeep(880, 'sine', 0.25);
+            loadComments();
+        }
+
+        async function requestClearGuestbook() {
+            const confirmed = await openModal("Tem certeza de que deseja limpar suas mensagens salvas localmente neste mural?");
+            if (confirmed) {
+                localStorage.removeItem('fetecComments');
+                loadComments();
+                playBeep(220, 'sawtooth', 0.3);
+            }
+        }
+
+
+        // --- 9. Mobile Menu trigger & Controls ---
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            playBeep(440, 'triangle', 0.05);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+
+        // --- 10. Scroll Observer for Back To Top Button ---
+        window.addEventListener('scroll', () => {
+            const scrollBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 400) {
+                scrollBtn.classList.remove('hidden');
+            } else {
+                scrollBtn.classList.add('hidden');
+            }
+        });
+
+
+        // --- 11. Window Load & Initial Setup ---
+        window.onload = function() {
+            applySavedTheme();
+            initCanvas();
+            animateCanvas();
+            renderExhibits('all', '');
+            loadComments();
+
+            // Configuração do router dinâmico inicial
+            const initialHash = window.location.hash.replace('#/', '').replace('#', '');
+            navigateTo(initialHash || 'inicio');
+        }
+    </script>
+</body>
+</html>
